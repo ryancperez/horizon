@@ -31,6 +31,15 @@ export const mainNav: NavItem[] = [
       { label: 'Create New Team Item', to: '/team-store/create-item' },
     ],
   },
+    {
+    label: 'Production',
+    to: '/production',
+    icon: 'factory',
+    children: [
+      { label: 'Add to Production', to: '/production/add' },
+      { label: 'Create New Production Line', to: '/production/create-line' },
+    ],
+  },
   {label: 'Tools', to: '/tools', icon: 'dashboard'}
 ]
 

@@ -18,6 +18,9 @@ import { Route as ProtectedSettingsRouteImport } from './routes/_protected/setti
 import { Route as ProtectedToolsRouteImport } from './routes/_protected/tools'
 import { Route as AuthConfirmRouteImport } from './routes/auth/confirm'
 import { Route as AuthErrorRouteImport } from './routes/auth/error'
+import { Route as ProtectedProductionIndexRouteImport } from './routes/_protected/production/index'
+import { Route as ProtectedProductionAddRouteImport } from './routes/_protected/production/add'
+import { Route as ProtectedProductionCreateLineRouteImport } from './routes/_protected/production/create-line'
 import { Route as ProtectedTeamStoreIndexRouteImport } from './routes/_protected/team-store/index'
 import { Route as ProtectedTeamStoreCreateRouteImport } from './routes/_protected/team-store/create'
 import { Route as ProtectedTeamStoreCreateItemRouteImport } from './routes/_protected/team-store/create-item'
@@ -66,6 +69,23 @@ const AuthErrorRoute = AuthErrorRouteImport.update({
   path: '/auth/error',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProtectedProductionIndexRoute =
+  ProtectedProductionIndexRouteImport.update({
+    id: '/production/',
+    path: '/production/',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
+const ProtectedProductionAddRoute = ProtectedProductionAddRouteImport.update({
+  id: '/production/add',
+  path: '/production/add',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedProductionCreateLineRoute =
+  ProtectedProductionCreateLineRouteImport.update({
+    id: '/production/create-line',
+    path: '/production/create-line',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
 const ProtectedTeamStoreIndexRoute = ProtectedTeamStoreIndexRouteImport.update({
   id: '/team-store/',
   path: '/team-store/',
@@ -93,8 +113,11 @@ export interface FileRoutesByFullPath {
   '/tools': typeof ProtectedToolsRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/auth/error': typeof AuthErrorRoute
+  '/production/add': typeof ProtectedProductionAddRoute
+  '/production/create-line': typeof ProtectedProductionCreateLineRoute
   '/team-store/create': typeof ProtectedTeamStoreCreateRoute
   '/team-store/create-item': typeof ProtectedTeamStoreCreateItemRoute
+  '/production/': typeof ProtectedProductionIndexRoute
   '/team-store/': typeof ProtectedTeamStoreIndexRoute
 }
 export interface FileRoutesByTo {
@@ -106,8 +129,11 @@ export interface FileRoutesByTo {
   '/tools': typeof ProtectedToolsRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/auth/error': typeof AuthErrorRoute
+  '/production/add': typeof ProtectedProductionAddRoute
+  '/production/create-line': typeof ProtectedProductionCreateLineRoute
   '/team-store/create': typeof ProtectedTeamStoreCreateRoute
   '/team-store/create-item': typeof ProtectedTeamStoreCreateItemRoute
+  '/production': typeof ProtectedProductionIndexRoute
   '/team-store': typeof ProtectedTeamStoreIndexRoute
 }
 export interface FileRoutesById {
@@ -121,8 +147,11 @@ export interface FileRoutesById {
   '/_protected/tools': typeof ProtectedToolsRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/auth/error': typeof AuthErrorRoute
+  '/_protected/production/add': typeof ProtectedProductionAddRoute
+  '/_protected/production/create-line': typeof ProtectedProductionCreateLineRoute
   '/_protected/team-store/create': typeof ProtectedTeamStoreCreateRoute
   '/_protected/team-store/create-item': typeof ProtectedTeamStoreCreateItemRoute
+  '/_protected/production/': typeof ProtectedProductionIndexRoute
   '/_protected/team-store/': typeof ProtectedTeamStoreIndexRoute
 }
 export interface FileRouteTypes {
@@ -136,8 +165,11 @@ export interface FileRouteTypes {
     | '/tools'
     | '/auth/confirm'
     | '/auth/error'
+    | '/production/add'
+    | '/production/create-line'
     | '/team-store/create'
     | '/team-store/create-item'
+    | '/production/'
     | '/team-store/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -149,8 +181,11 @@ export interface FileRouteTypes {
     | '/tools'
     | '/auth/confirm'
     | '/auth/error'
+    | '/production/add'
+    | '/production/create-line'
     | '/team-store/create'
     | '/team-store/create-item'
+    | '/production'
     | '/team-store'
   id:
     | '__root__'
@@ -163,8 +198,11 @@ export interface FileRouteTypes {
     | '/_protected/tools'
     | '/auth/confirm'
     | '/auth/error'
+    | '/_protected/production/add'
+    | '/_protected/production/create-line'
     | '/_protected/team-store/create'
     | '/_protected/team-store/create-item'
+    | '/_protected/production/'
     | '/_protected/team-store/'
   fileRoutesById: FileRoutesById
 }
@@ -241,6 +279,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthErrorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_protected/production/': {
+      id: '/_protected/production/'
+      path: '/production'
+      fullPath: '/production/'
+      preLoaderRoute: typeof ProtectedProductionIndexRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/production/add': {
+      id: '/_protected/production/add'
+      path: '/production/add'
+      fullPath: '/production/add'
+      preLoaderRoute: typeof ProtectedProductionAddRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/production/create-line': {
+      id: '/_protected/production/create-line'
+      path: '/production/create-line'
+      fullPath: '/production/create-line'
+      preLoaderRoute: typeof ProtectedProductionCreateLineRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/_protected/team-store/': {
       id: '/_protected/team-store/'
       path: '/team-store'
@@ -270,8 +329,11 @@ interface ProtectedRouteChildren {
   ProtectedOrdersRoute: typeof ProtectedOrdersRoute
   ProtectedSettingsRoute: typeof ProtectedSettingsRoute
   ProtectedToolsRoute: typeof ProtectedToolsRoute
+  ProtectedProductionAddRoute: typeof ProtectedProductionAddRoute
+  ProtectedProductionCreateLineRoute: typeof ProtectedProductionCreateLineRoute
   ProtectedTeamStoreCreateRoute: typeof ProtectedTeamStoreCreateRoute
   ProtectedTeamStoreCreateItemRoute: typeof ProtectedTeamStoreCreateItemRoute
+  ProtectedProductionIndexRoute: typeof ProtectedProductionIndexRoute
   ProtectedTeamStoreIndexRoute: typeof ProtectedTeamStoreIndexRoute
 }
 
@@ -280,8 +342,11 @@ const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedOrdersRoute: ProtectedOrdersRoute,
   ProtectedSettingsRoute: ProtectedSettingsRoute,
   ProtectedToolsRoute: ProtectedToolsRoute,
+  ProtectedProductionAddRoute: ProtectedProductionAddRoute,
+  ProtectedProductionCreateLineRoute: ProtectedProductionCreateLineRoute,
   ProtectedTeamStoreCreateRoute: ProtectedTeamStoreCreateRoute,
   ProtectedTeamStoreCreateItemRoute: ProtectedTeamStoreCreateItemRoute,
+  ProtectedProductionIndexRoute: ProtectedProductionIndexRoute,
   ProtectedTeamStoreIndexRoute: ProtectedTeamStoreIndexRoute,
 }
 
